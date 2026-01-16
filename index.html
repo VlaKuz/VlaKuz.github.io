@@ -1,0 +1,1007 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Гештальт-терапевт — Марина Войтович</title>
+  <meta name="description" content="Индивидуальная гештальт-терапия. Онлайн/офлайн. Запись в Telegram." />
+  <style>
+    :root{
+      --bg:#f6f2ee;
+      --card:#ffffff;
+      --text:#1f2328;
+      --muted:#5b626b;
+      --line:rgba(0,0,0,.08);
+      --accent:#6f9db6;       /* мягкий пастельный синий */
+      --accent2:#9a775a;      /* спокойный коричневый (светлее) */
+      --accent2-soft: rgba(139,107,79,.16);
+      --accent2-border: rgba(139,107,79,.25);
+      --btn-surface:#f9f6f2;
+      --btn-surface-hover:#ffffff;
+      --btn-border:#d8d1c7;
+      --btn-glow: 0 12px 26px rgba(47,57,68,.12);
+      --shadow: 0 18px 40px rgba(0,0,0,.12);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 0%, #fff 0%, var(--bg) 55%);
+    }
+    h1, h2, h3, .brand b{
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      font-weight:500;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+        
+    .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 18px;
+    border-radius:14px;
+    border:1px solid var(--btn-border);
+    background: var(--btn-surface);
+    color:var(--text);
+    font-weight:600;
+    font-size:inherit;
+    letter-spacing:.2px;
+    box-shadow: var(--btn-glow);
+    filter: saturate(.75);
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease, color .16s ease;
+    cursor:pointer;
+    }
+
+    .btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(47,57,68,.18);
+    background: var(--btn-surface-hover);
+    border-color: rgba(111,157,182,.45);
+    }
+
+    .btn:active{ transform: translateY(0px); }
+
+    .btn:focus-visible{
+    outline: 3px solid rgba(111,157,182,.28);
+    outline-offset: 2px;
+    }
+
+    .btn.primary{
+    background: var(--accent2);
+    color:#fff;
+    border-color: rgba(0,0,0,0);
+    box-shadow: 0 14px 34px rgba(139,107,79,.26);
+    }
+
+    .btn.primary:hover{
+    box-shadow: 0 18px 44px rgba(139,107,79,.32);
+    filter: saturate(1) brightness(1.03);
+    }
+
+    .btn.tg{
+    background: var(--accent);
+    color:#fff;
+    border-color: rgba(0,0,0,0);
+    box-shadow: 0 14px 34px rgba(111,157,182,.26);
+    }
+
+    .btn.tg:hover{
+    box-shadow: 0 18px 44px rgba(111,157,182,.32);
+    filter: saturate(1) brightness(1.03);
+    }
+
+    .pill{
+      display:inline-flex; gap:8px; flex-wrap:wrap;
+      font-size:13px; color:var(--muted);
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(246,242,238,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+    }
+    .brand{display:flex; flex-direction:column; gap:2px}
+    .brand b{font-size:16px; letter-spacing:.2px}
+    .brand span{font-size:12px; color:var(--muted)}
+    .nav-actions{display:flex; align-items:center; gap:10px}
+    .icon-btn{
+      width:44px; height:44px; border-radius:999px;
+      border:1px solid var(--line);
+      background:var(--card);
+      box-shadow: 0 6px 16px rgba(0,0,0,.06);
+      display:grid; place-items:center;
+      cursor:pointer;
+    }
+    .burger{
+      width:18px; height:12px; position:relative;
+    }
+    .burger span{
+      position:absolute; left:0; right:0;
+      height:2px; background:var(--text); border-radius:2px;
+      transition: transform .2s ease, top .2s ease, opacity .2s ease;
+    }
+    .burger span:nth-child(1){top:0}
+    .burger span:nth-child(2){top:5px}
+    .burger span:nth-child(3){top:10px}
+    .icon-btn[aria-expanded="true"] .burger span:nth-child(1){top:5px; transform:rotate(45deg)}
+    .icon-btn[aria-expanded="true"] .burger span:nth-child(2){opacity:0}
+    .icon-btn[aria-expanded="true"] .burger span:nth-child(3){top:5px; transform:rotate(-45deg)}
+
+    /* Hero */
+    .hero{
+      padding:76px 0 44px;
+      min-height: clamp(360px, 60vh, 620px);
+      display:flex;
+      align-items:center;
+      background:
+        linear-gradient(90deg, rgba(246,242,238,.92) 0%, rgba(246,242,238,.82) 45%, rgba(246,242,238,.35) 70%, rgba(246,242,238,0) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.25) 100%),
+        url("assets/base.png");
+      background-size:100% auto;
+      background-repeat:no-repeat;
+      background-color: var(--bg);
+      background-position:center 45%;
+    }
+    .hero-inner{
+      margin-left:0;
+      margin-right:auto;
+      padding-left:80px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:22px;
+      align-items:start;
+      justify-items:start;
+    }
+    .hero-topics-section{
+      padding:14px 0 8px;
+      background: var(--bg);
+    }
+    .hero-content{
+      max-width:720px;
+      background: transparent;
+      border:none;
+      border-radius: 0;
+      padding:0;
+      box-shadow: none;
+      color:#4c3a2b;
+      text-align:left;
+      margin-right:auto;
+      margin-left:0;
+    }
+    .hero-content h1,
+    .hero-content p{
+      max-width:520px;
+    }
+    .hero h1{
+      font-size: clamp(30px, 4vw, 46px);
+      line-height:1.05;
+      margin:0 0 14px;
+      letter-spacing:-.3px;
+    }
+    .hero p{margin:0 0 18px; color:#6a4f3b; font-size:16px; line-height:1.6}
+    .hero-ctas{display:flex; flex-direction:column; align-items:center; gap:10px; margin:14px 0 14px; width:100%; max-width:520px}
+    .hero-ctas .btn{width:280px; justify-content:center}
+    .btn.link{
+      padding:0;
+      border:none;
+      background: transparent;
+      box-shadow:none;
+      color:var(--text);
+      font-weight:600;
+      letter-spacing:.1px;
+    }
+    .btn.link::after{
+      content:">";
+      margin-left:6px;
+      font-weight:600;
+    }
+    .btn.link:hover{
+      transform:none;
+      box-shadow:none;
+      background: transparent;
+      border-color: transparent;
+      color:#4c3a2b;
+    }
+    .hero-topics{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+      color:#6a4f3b;
+      font-size:14px;
+      justify-content:center;
+      width:100%;
+      margin-left:auto;
+      margin-right:auto;
+      text-align:center;
+    }
+    .hero-topics span + span::before{
+      content:"•";
+      margin:0 8px 0 2px;
+      color:#b7a99a;
+    }
+    .card{
+      background: rgba(255,255,255,.78);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 34px rgba(0,0,0,.10);
+      overflow:hidden;
+    }
+    .mini-strip{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+    .mini{
+      padding:14px 14px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.62);
+    }
+    .mini b{display:block; margin-bottom:4px}
+    .mini span{color:var(--muted); font-size:13px; line-height:1.4}
+
+    /* Sections */
+    section{padding:46px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px; margin-bottom:18px;
+    }
+    .section-title h2{margin:0; font-size:26px; letter-spacing:-.3px}
+    .section-title p{margin:0; color:var(--muted); max-width:560px; line-height:1.6}
+    .section-title.centered{
+      justify-content:center;
+      text-align:center;
+    }
+    .section-title.centered h2{
+      display:inline-flex;
+      align-items:center;
+      gap:18px;
+    }
+    .section-title.centered h2::before,
+    .section-title.centered h2::after{
+      content:"";
+      height:1px;
+      width:120px;
+      background: var(--line);
+    }
+    .grid-2{display:grid; grid-template-columns: 1fr 1fr; gap:18px}
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .pad{padding:18px}
+
+    .about-photo{
+      aspect-ratio: 4/3;
+      background: url("assets/describe.jpg");
+      background-size:cover;
+      background-position:center 20%;
+      border-bottom:1px solid var(--line);
+    }
+    .thumb-row{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    .thumb{
+      aspect-ratio: 4/3; border-radius: 14px; overflow:hidden;
+      border:1px solid var(--line);
+      background-size:cover; background-position:center;
+    }
+    .about-text{
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    .about-meta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 18px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: #e6dcd2;
+      color:var(--muted);
+      font-size:15px;
+      font-weight:600;
+      margin:18px auto 10px;
+      align-self:center;
+    }
+    .about-meta span + span::before{
+      content:"|";
+      margin:0 12px;
+      color:#c8b9aa;
+    }
+    .list{margin:0; padding-left:18px; color:var(--muted); line-height:1.7}
+    .timeline{display:grid; gap:14px; margin-top:10px}
+    .time-item{
+      position:relative;
+      padding-left:20px;
+    }
+    .time-item::before{
+      content:"•";
+      position:absolute;
+      left:0;
+      top:2px;
+      font-size:22px;
+      line-height:1;
+      color:#6a4f3b;
+    }
+    .time-item b{display:flex; justify-content:space-between; gap:10px}
+    .time-item small{color:var(--muted)}
+    .steps .step{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.62);
+      padding:14px;
+      display:flex; gap:12px;
+    }
+    .steps .num{
+      width:34px; height:34px; border-radius:12px;
+      display:grid; place-items:center;
+      background: var(--accent2-soft);
+      border: 1px solid var(--accent2-border);
+      font-weight:800;
+      flex:0 0 auto;
+    }
+    .steps b{display:block; margin-bottom:4px}
+    .service{
+      padding:16px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.62);
+      display:flex; flex-direction:column; gap:10px;
+      min-height: 210px;
+    }
+    .service .actions{
+      margin-top:auto;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      width:100%;
+    }
+    .service .actions .btn{
+      flex:1;
+      justify-content:center;
+    }
+    .service .top{display:flex; justify-content:space-between; gap:10px}
+    .service p{margin:0; color:var(--muted); line-height:1.6}
+    .service .meta{color:var(--muted); font-size:13px}
+    .faq{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:14px;
+      align-items:start;
+    }
+    .quick-action{
+      padding:0;
+      background: transparent;
+      border:none;
+      box-shadow:none;
+    }
+    .quick-action .actions{
+      margin-top:12px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      width:100%;
+    }
+    .quick-action .actions .btn{
+      flex:1;
+      justify-content:center;
+      text-align:center;
+    }
+    .price-actions{
+      margin-top:12px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      width:100%;
+    }
+    .price-actions .btn{
+      flex:1;
+      justify-content:center;
+      text-align:center;
+    }
+    details{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.62);
+      padding:12px 14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:700;
+      list-style:none;
+      display:flex; justify-content:space-between; gap:10px; align-items:center;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0; color:var(--muted); line-height:1.65}
+    .price-table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.62);
+    }
+    .price-table td{
+      padding:14px;
+      border-bottom:1px solid var(--line);
+      vertical-align:top;
+    }
+    .price-table tr:last-child td{border-bottom:none}
+    .price-table td:last-child{text-align:right; font-weight:800}
+    .contact-grid{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .contact-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      width:100%;
+      align-items:stretch;
+    }
+    .contact-actions .btn{
+      flex:1;
+      justify-content:center;
+      font-family: inherit;
+      text-align:center;
+    }
+    .field{display:flex; flex-direction:column; gap:7px; margin-bottom:12px}
+    label{font-size:13px; color:var(--muted)}
+    input, textarea{
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.82);
+      font:inherit;
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .hint{font-size:12px; color:var(--muted); line-height:1.4}
+    footer{
+      padding:26px 0 40px;
+      color:var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    footer .foot{
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      font-size:12px;
+    }
+
+    /* Overlay menu */
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.52);
+      display:none;
+      z-index:100;
+    }
+    .overlay.open{display:block}
+    .menu-panel{
+      position:absolute; right:16px; top:16px; bottom:16px;
+      width:min(420px, calc(100% - 32px));
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.55);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding:18px;
+      display:flex; flex-direction:column;
+      transform: translateY(6px);
+      animation: pop .18s ease-out;
+    }
+    @keyframes pop{from{transform: translateY(14px); opacity:.2} to{transform: translateY(6px); opacity:1}}
+    .menu-panel h3{margin:4px 0 10px; font-size:18px}
+    .menu-links{display:grid; gap:8px; margin:10px 0 12px}
+    .menu-links a{
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.7);
+      font-weight:700;
+    }
+    .menu-links a:hover{background:#fff}
+    .menu-bottom{margin-top:auto; display:grid; gap:10px}
+    .menu-note{
+      border-top:1px solid var(--line);
+      padding-top:10px;
+      color:var(--muted);
+      font-size:12px; line-height:1.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      header{position:sticky; top:0}
+      .hero-grid{grid-template-columns: 1fr; }
+      .mini-strip{grid-template-columns: 1fr; }
+      .grid-2{grid-template-columns: 1fr}
+      .grid-3{grid-template-columns: 1fr}
+      .faq{grid-template-columns: 1fr}
+      .contact-grid{grid-template-columns: 1fr}
+      .nav-actions .btn.primary{display:none} /* на мобиле оставляем бургер */
+      .nav{padding-left:12px; padding-right:12px}
+      .hero-inner{padding-left:0; margin:0 auto; padding-right:0}
+      .hero-content{text-align:center; margin:0 auto}
+      .hero-ctas{align-items:center}
+      .hero-content h1,
+      .hero-content p{margin-left:auto; margin-right:auto}
+      .hero-content{padding:0 18px}
+      .hero-ctas{max-width:480px}
+      .hero-ctas .btn{width:auto; min-width:180px}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="На главную">
+        <b>Марина Войтович</b>
+        <span>Гештальт-терапевт • онлайн / офлайн</span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="btn primary" href="#contacts">Записаться</a>
+
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <div class="burger" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Overlay Menu -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Меню">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <h3 style="margin:0;">Меню</h3>
+        <button class="icon-btn" id="closeBtn" type="button" aria-label="Закрыть меню">
+          
+        </button>
+      </div>
+
+      <div class="menu-links" role="navigation" aria-label="Навигация по сайту">
+        <a href="#about" data-close>Обо мне</a>
+        <a href="#education" data-close>Образование</a>
+        <a href="#method" data-close>Как я работаю</a>
+        <a href="#services" data-close>Услуги</a>
+        <a href="#faq" data-close>Вопросы</a>
+        <a href="#price" data-close>Стоимость</a>
+        <a href="#contacts" data-close>Контакты</a>
+      </div>
+
+      <div class="menu-bottom">
+        <a class="btn tg" href="https://t.me/marina_arts" target="_blank" rel="noreferrer">
+          Написать в Telegram
+        </a>
+        <a class="btn primary" href="#contacts" data-close>Записаться</a>
+
+        <div class="menu-note">
+          <div>Отвечаю обычно в течение 24 часов.</div>
+          <div>Конфиденциально • Этичный подход • Супервизия</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="container hero-grid hero-inner">
+        <div class="hero-content">
+          <h1>Гештальт-терапия: бережно, в вашем темпе</h1>
+          <p>
+            Любить - это видеть и беречь хрупкость другого, не разбивая свою.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn primary" href="#contacts">Записаться на прием</a>
+            <a class="btn link" href="#method">Как я работаю</a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+    <section class="hero-topics-section" aria-label="Темы">
+      <div class="container">
+        <div class="hero-topics">
+          <span>Тревога и стресс</span>
+          <span>Отношения и границы</span>
+          <span>Самооценка и смыслы</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title centered">
+          <h2>Обо мне</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="about-photo" aria-hidden="true"></div>
+          </div>
+
+          <div class="about-text">
+            <p style="margin-top:0;color:var(--muted);line-height:1.75">
+              Я гештальт-терапевт(ка). У меня есть пес Марси, очень люблю Марси, кстати. Шью,
+              рисую, танцую. Была в Варанаси кстати. Если нужна помощь по бух. учету, тоже сюда.
+              У меня столько образований, сколько вы классов в школе закончили. А еще... я ну
+              очень люблю все живое вокруг и открывать для себя новое. Ну и конечно же Марси.
+            </p>
+
+            <div class="about-meta">
+              <span>40 лет практики</span>
+              <span>Супервизия</span>
+              <span>Этика</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="container">
+        <div class="section-title centered">
+          <h2>Образование и опыт</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="about-text">
+            <div class="timeline">
+              <div class="time-item">
+                <b><span>2018–2020 — Программа по гештальт-терапии</span><small>Институт …</small></b>
+                <div class="hint">1–2 предложения: чему учились, какие часы, аккредитация (если есть).</div>
+              </div>
+              <div class="time-item">
+                <b><span>2021 — Специализация</span><small>Тема …</small></b>
+                <div class="hint">Например: травма, отношения, работа с тревогой и т.д.</div>
+              </div>
+              <div class="time-item">
+                <b><span>2022–наст.вр. — Супервизия</span><small>Регулярно</small></b>
+                <div class="hint">Коротко: формат, частота (без лишних деталей).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-text">
+            <div class="thumb-row" style="margin-top:12px">
+              <img class="thumb" src="assets/test1.jpg" alt="Диплом" />
+              <img class="thumb" src="assets/test2.jpg" alt="Сертификат" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section id="method">
+      <div class="container">
+        <div class="section-title centered">
+          <h2>Принцип работы</h2>
+        </div>
+
+        <div class="grid-2 steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <b>Знакомство и запрос</b>
+              <div class="hint">Обсуждаем, с чем вы пришли, что важно именно сейчас.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <b>Контракт и границы</b>
+              <div class="hint">Договариваемся о формате, частоте, правилах и безопасности.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <b>Работа “здесь-и-сейчас”</b>
+              <div class="hint">Исследуем опыт, чувства, потребности и способы быть в контакте.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="num">4</div>
+            <div>
+              <b>Интеграция и завершение</b>
+              <div class="hint">Отмечаем изменения, закрепляем опоры, подводим итоги.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-title centered">
+          <h2>Услуги</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="service">
+            <div class="top">
+              <b>Индивидуальная терапия</b>
+              <span class="meta">50 минут</span>
+            </div>
+            <p>Регулярные встречи для устойчивых изменений и поддержки.</p>
+            <div class="actions">
+              <a class="btn" href="#price">Стоимость</a>
+              <a class="btn primary" href="#contacts">Записаться</a>
+            </div>
+          </div>
+
+          <div class="service">
+            <div class="top">
+              <b>Онлайн-консультация</b>
+              <span class="meta">Zoom/Meet</span>
+            </div>
+            <p>Подходит, если вы в другом городе или цените гибкость.</p>
+            <div class="actions">
+              <a class="btn tg" href="https://t.me/marina_arts" target="_blank" rel="noreferrer">Telegram</a>
+              <a class="btn primary" href="#contacts">Записаться</a>
+            </div>
+          </div>
+
+          <div class="service">
+            <div class="top">
+              <b>Пары / отношения</b>
+              <span class="meta">80–90 минут</span>
+            </div>
+            <p>Если вы работаете с конфликтами, близостью и договорённостями.</p>
+            <div class="actions">
+              <a class="btn" href="#faq">Вопросы</a>
+              <a class="btn primary" href="#contacts">Записаться</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-title centered">
+          <h2>Частые вопросы</h2>
+        </div>
+
+        <div class="faq">
+          <div style="display:grid; gap:10px;">
+            <details>
+              <summary>Сколько нужно встреч? <span>＋</span></summary>
+              <p>Зависит от запроса. Часто первые изменения заметны за 4–8 встреч, но устойчивые — требуют времени.</p>
+            </details>
+            <details>
+              <summary>Как проходит первая консультация? <span>＋</span></summary>
+              <p>Знакомимся, уточняем запрос, обсуждаем формат и договорённости. Вы решаете, комфортно ли продолжать.</p>
+            </details>
+            <details>
+              <summary>Онлайн-терапия эффективна? <span>＋</span></summary>
+              <p>Да, при стабильной связи и подходящем формате. Мы заранее обсудим, как организовать пространство.</p>
+            </details>
+            <details>
+              <summary>Можно ли отменить/перенести? <span>＋</span></summary>
+              <p>Да. Обычно действует правило отмены за 24 часа — его мы согласуем на старте.</p>
+            </details>
+          </div>
+
+          <div class="quick-action">
+            <p style="margin:8px 0 0; color:var(--muted); line-height:1.7">
+              Если сомневаетесь - напишите пару строк в Telegram: с чем хотите разобраться и какой формат удобен.
+            </p>
+            <div class="actions">
+              <a class="btn tg" href="https://t.me/marina_arts" target="_blank" rel="noreferrer">Написать в Telegram</a>
+              <a class="btn" href="#contacts">Контакты</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICE -->
+    <section id="price">
+      <div class="container">
+        <div class="section-title centered">
+          <h2>Стоимость</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="about-text">
+            <table class="price-table" aria-label="Прайс">
+              <tr><td>Индивидуальная терапия (50 мин)</td><td>3000₽</td></tr>
+              <tr><td>Онлайн-консультация (50 мин)</td><td>5000₽</td></tr>
+              <tr><td>Пары (80–90 мин)</td><td>7000₽</td></tr>
+            </table>
+            <p class="hint" style="margin:10px 2px 0">
+              Оплата: перевод/карта. Отмена: за 24 часа.
+            </p>
+          </div>
+
+          <div class="about-text" style="text-align:left;">
+            <b>Как записаться</b>
+            <p style="margin:8px 0 0; color:var(--muted); line-height:1.7">
+              Напишите в Telegram или заполните форму ниже: я уточню запрос, формат и предложу ближайшие окна.
+            </p>
+            <div class="price-actions">
+              <a class="btn tg" href="https://t.me/marina_arts" target="_blank" rel="noreferrer">Написать в Telegram</a>
+              <a class="btn primary" href="#contacts">Форма записи</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts">
+      <div class="container">
+        <div class="section-title centered">
+          <h2>Контакты</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card pad">
+            <form id="contactForm">
+              <div class="field">
+                <label for="name">Имя</label>
+                <input id="name" name="name" autocomplete="name" placeholder="Как к вам обращаться" required />
+              </div>
+
+              <div class="field">
+                <label for="contact">Контакт (Telegram / телефон / email)</label>
+                <input id="contact" name="contact" placeholder="@username или +7..." required />
+              </div>
+
+              <div class="field">
+                <label for="msg">Коротко о запросе</label>
+                <textarea id="msg" name="msg" placeholder="Например: тревога, трудности в отношениях, выгорание…" required></textarea>
+              </div>
+
+              <div class="contact-actions">
+                <button class="btn primary" type="submit">Отправить</button>
+                <a class="btn tg" href="https://t.me/marina_arts" target="_blank" rel="noreferrer">Написать в Telegram</a>
+              </div>
+            </form>
+          </div>
+
+          <div class="card pad">
+            <b>Детали</b>
+            <ul class="list" style="margin-top:10px">
+              <li>Формат: онлайн / офлайн (город)</li>
+              <li>Обычно отвечаю: в течение 24 часов</li>
+              <li>Конфиденциальность и этика — базовый принцип</li>
+            </ul>
+
+            <div style="margin-top:14px">
+              <b>Telegram</b>
+              <p class="hint" style="margin-top:6px">Ссылка:</p>
+              <div class="badge" style="display:flex;justify-content:space-between;gap:10px;">
+                <span id="tgLinkText">t.me/marina_arts</span>
+                <a class="btn" style="padding:8px 12px" href="https://t.me/marina_arts" target="_blank" rel="noreferrer">Открыть</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container foot">
+        <span>© <span id="year"></span> Марина Войтович • Гештальт-терапевт</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ===== Overlay menu logic (accessible-ish) =====
+    const overlay = document.getElementById('overlay');
+    const menuBtn  = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function openMenu(){
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu(){
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    function toggleMenu(){
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      expanded ? closeMenu() : openMenu();
+    }
+
+    menuBtn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      toggleMenu();
+    }, { passive: false });
+    menuBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleMenu();
+    });
+    closeBtn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      closeMenu();
+    }, { passive: false });
+    closeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMenu();
+    });
+    overlay.addEventListener('click', (e) => {
+      // click outside panel closes
+      if (e.target === overlay) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeMenu();
+    });
+    overlay.querySelectorAll('[data-close]').forEach(a => {
+      a.addEventListener('click', closeMenu);
+    });
+
+    // ===== Contact form: opens email client (no backend) =====
+    const form = document.getElementById('contactForm');
+    const hint = document.getElementById('formHint');
+
+    const CONTACT_EMAIL = 'test@gmail.com';
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+
+      const subject = 'Запись на консультацию';
+      const body =
+        `Здравствуйте! Меня зовут ${name}.\n` +
+        `Контакт: ${contact}\n` +
+        `Запрос: ${msg}\n\n` +
+        `Хочу записаться на консультацию.`;
+
+      const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+
+      hint.textContent = 'Открыл(а) почтовый клиент с подготовленным письмом. Проверьте и отправьте.';
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('tgLinkText').textContent = 't.me/marina_arts';
+  </script>
+</body>
+</html>
+
+
+
